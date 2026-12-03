@@ -1,10 +1,11 @@
 # Cat in the Dip
 
-Built a voxel cat asleep in the dip of a beanbag, side view, back end sunk and front puffed up, with a flat base.
+Reworked the model into a front-facing sitting cat with round head, folded ears, stumpy front legs, and a beanbag ring wrapping the back end, on a flat base.
 
 **Open it:** https://bean-bengal.github.io/cat-in-the-dip/
 
 ## Versions
+- **v2** Reworked the model into a front-facing sitting cat with round head, folded ears, stumpy front legs, and a beanbag ring wrapping the back end, on a flat base.
 - **v1** Built a voxel cat asleep in the dip of a beanbag, side view, back end sunk and front puffed up, with a flat base.
 
 ---
