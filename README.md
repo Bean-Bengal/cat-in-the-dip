@@ -1,10 +1,11 @@
 # Cat in the Dip
 
-Reworked the model into a front-facing sitting cat with round head, folded ears, stumpy front legs, and a beanbag ring wrapping the back end, on a flat base.
+Fixed m.carve.ellipsoid (doesn't exist) by scooping the dip with three overlapping m.carve.sphere calls. Rest of the cat and beanbag unchanged.
 
 **Open it:** https://bean-bengal.github.io/cat-in-the-dip/
 
 ## Versions
+- **v3** Fixed m.carve.ellipsoid (doesn't exist) by scooping the dip with three overlapping m.carve.sphere calls. Rest of the cat and beanbag unchanged. (broke when run: when it ran in a real browser, it threw: m.carve.ellipsoid i; fixed)
 - **v2** Reworked the model into a front-facing sitting cat with round head, folded ears, stumpy front legs, and a beanbag ring wrapping the back end, on a flat base.
 - **v1** Built a voxel cat asleep in the dip of a beanbag, side view, back end sunk and front puffed up, with a flat base.
 
