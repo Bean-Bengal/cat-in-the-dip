@@ -179,38 +179,52 @@
 <script>
 Kit.voxel({
   title: 'Cat in the Dip', by: 'Bean',
-  note: 'A chunky cat sitting up in the dip of a beanbag.',
+  note: 'A chunky cat curled in a ring in the dip of a beanbag, seen from the side.',
   palette: { b: '#5b7fa8', d: '#3f5d83', l: '#7d9cc2', f: '#d9a05b', s: '#8a5a24', c: '#f0c88c', k: '#2a2622', p: '#e89aa0' },
-  mm: 2, spin: true, yaw: 0.4, pitch: 0.4,
+  mm: 2, spin: true, yaw: 1.4, pitch: 0.35,
   build(m) {
-    // beanbag mound
-    m.ellipsoid(0, 9, 0, 26, 10, 22, 'b');
-    m.carve.box(-40, -20, -40, 80, 20, 80);
-    m.box(-24, 0, -20, 48, 2, 40, 'd');
-    // dip
-    m.carve.sphere(-4, 20, 2, 11);
-    m.carve.sphere(4, 20, 2, 11);
-    m.carve.sphere(0, 19, 2, 12);
-    m.paint((x, y, z, c) => c === 'b' ? (y > 13 ? 'l' : (y < 4 ? 'd' : null)) : null);
-    // cat body sitting
-    m.ellipsoid(0, 13, 2, 8, 8, 7, 'f');
-    m.ellipsoid(0, 12, 8, 5, 6, 3, 'c');
-    // front paws
-    m.box(-5, 8, 10, 4, 5, 4, 'f'); m.box(1, 8, 10, 4, 5, 4, 'f');
-    m.box(-5, 8, 13, 4, 2, 1, 'c'); m.box(1, 8, 13, 4, 2, 1, 'c');
-    // stripes on back
-    m.box(-6, 14, -5, 1, 4, 1, 's'); m.box(5, 14, -5, 1, 4, 1, 's'); m.box(0, 18, -4, 1, 2, 1, 's');
-    // head
-    m.sphere(0, 25, 4, 7, 'f');
-    // ears
-    m.box(-6, 30, 2, 4, 4, 3, 'f'); m.box(2, 30, 2, 4, 4, 3, 'f');
-    m.box(-5, 30, 5, 2, 3, 1, 'p'); m.box(3, 30, 5, 2, 3, 1, 'p');
-    // face
-    m.box(-4, 26, 10, 2, 3, 1, 'k'); m.box(2, 26, 10, 2, 3, 1, 'k');
-    m.box(-2, 23, 10, 4, 2, 2, 'c');
-    m.box(-1, 24, 12, 2, 1, 1, 'p');
-    // tail curled in front of the dip
-    m.box(6, 9, 11, 2, 2, 5, 's');
+    // beanbag: wide slab, taller on the right, sunk on the left
+    m.ellipsoid(0, 6, 0, 34, 12, 18, 'b');
+    m.carve.box(-60, -20, -30, 120, 20, 60);
+    // sink the left side
+    m.carve.box(-40, 10, -30, 30, 20, 60);
+    m.carve.sphere(-6, 16, 0, 10);
+    m.box(-30, 0, -14, 60, 2, 28, 'd');
+    m.paint((x, y, z, c) => c === 'b' ? (y > 10 ? 'l' : (y < 3 ? 'd' : null)) : null);
+    // body ring: a flat disc in the x-y plane (thick in z), hole through middle
+    for (let z = -5; z <= 5; z++) {
+      const r = z > 3 || z < -3 ? 8 : 10;
+      m.cylinder(0, 0, 0, 0, 0, 'f'); // harmless
+    }
+    // build ring by cubes
+    for (let x = -12; x <= 12; x++) for (let y = 8; y <= 30; y++) {
+      const dx = x, dy = y - 19;
+      const d = Math.sqrt(dx * dx + dy * dy);
+      if (d <= 11 && d >= 5) for (let z = -5; z <= 5; z++) {
+        if (Math.abs(z) === 5 && d > 9.5) continue;
+        m.set(x, y, z, y > 25 ? 'f' : (dy < -3 ? 's' : 'f'));
+      }
+    }
+    // stripes on back (top-left)
+    m.box(-6, 28, -4, 1, 2, 8, 's'); m.box(-2, 29, -4, 1, 2, 8, 's'); m.box(2, 28, -4, 1, 2, 8, 's');
+    // hole floor: beanbag visible through the ring
+    m.box(-4, 14, -3, 8, 1, 6, 'l');
+    // head at right, resting on the ring
+    m.sphere(14, 16, 0, 7, 'f');
+    m.box(10, 22, -5, 3, 3, 3, 'f'); m.box(10, 22, 2, 3, 3, 3, 'f');
+    m.box(11, 22, -4, 1, 2, 1, 'p'); m.box(11, 22, 3, 1, 2, 1, 'p');
+    // face on side (+z)
+    m.box(17, 18, 5, 2, 2, 2, 'k');
+    m.box(20, 15, -1, 1, 2, 3, 'c');
+    m.set(21, 16, 0, 'p');
+    m.box(16, 13, 4, 4, 3, 2, 'c');
+    // tail tucked round the front, low, ending near the nose
+    m.box(-12, 10, 4, 4, 4, 3, 's');
+    m.box(-8, 8, 5, 8, 3, 3, 's');
+    m.box(0, 8, 5, 10, 3, 3, 's');
+    m.box(10, 8, 5, 5, 3, 3, 'k');
+    // chunky paw tucked under the chin
+    m.box(8, 8, -2, 8, 4, 5, 'c');
   }
 });
 </script>
